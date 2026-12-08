@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The professional dental portfolio of Dr. Ali Almusawi.">
+  <meta name="description" content="Dr. Ali Almusawi's dental portfolio, featuring training in minimally invasive dentistry and selected clinical cases.">
   <meta name="theme-color" content="#101716">
   <title>Dr. Ali Almusawi | Dental Portfolio</title>
   <link rel="stylesheet" href="styles.css">
@@ -15,7 +15,8 @@
     <div class="wrap bar">
       <a class="brand" href="#top">Ali Almusawi</a>
       <nav aria-label="Main navigation">
-        <a href="#cv">CV</a>
+        <a href="#cases">Cases</a>
+        <a href="#cv">Experience</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -25,56 +26,85 @@
     <section class="hero" aria-labelledby="intro">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Dental portfolio</p>
           <h1 id="intro">Dr. Ali<br>Almusawi</h1>
-          <a class="button" href="#cv">Explore the portfolio</a>
+          <p class="hero-note">Dentist with postgraduate training in minimally invasive dentistry.</p>
+          <a class="button" href="#cases">Explore selected cases</a>
         </div>
         <figure class="portrait">
-          <!-- Replace the placeholder div with an img when a portrait is available. -->
-          <div class="portrait-placeholder" aria-hidden="true"><span></span></div>
-          <figcaption>Portrait placeholder</figcaption>
+          <img src="portrait.webp" width="1179" height="2096" alt="Dr. Ali Almusawi in navy scrubs">
         </figure>
+      </div>
+    </section>
+
+    <section class="cases" id="cases" aria-labelledby="cases-title">
+      <div class="wrap">
+        <h2 id="cases-title">Selected cases</h2>
+        <p class="section-intro">Intraoral photographs and dental radiographs. Expand each case to see the clinical images.</p>
+        <div class="case-grid">
+          <details class="case" data-reveal>
+            <summary><span class="case-number">Case 4</span><span class="case-title">Anterior teeth</span></summary>
+            <div class="case-body">
+              <p>Three frontal views, including a view with the front teeth isolated using a dental dam.</p>
+              <img src="anterior.webp" width="780" height="1205" loading="lazy" alt="Three stacked frontal images of the anterior teeth. The middle image shows a blue dental dam.">
+            </div>
+          </details>
+          <details class="case" data-reveal>
+            <summary><span class="case-number">Case 5</span><span class="case-title">Posterior teeth</span></summary>
+            <div class="case-body">
+              <p>Two views of the chewing surfaces, one with isolation and a clamp in place.</p>
+              <img src="posterior.webp" width="850" height="1018" loading="lazy" alt="Two stacked close-ups of the back teeth. The upper view shows a dental dam and clamp.">
+            </div>
+          </details>
+          <details class="case" data-reveal>
+            <summary><span class="case-number">Case 6</span><span class="case-title">Clinical and radiographic views</span></summary>
+            <div class="case-body">
+              <p>Intraoral photographs paired with two dental radiographs from the same case.</p>
+              <img src="clinical-views.webp" width="780" height="862" loading="lazy" alt="Two close-ups of posterior chewing surfaces. The first includes a yellow dental wedge.">
+              <img src="radiographs.webp" width="630" height="488" loading="lazy" alt="Two dental radiographs showing the teeth and roots.">
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
     <section class="cv" id="cv" aria-labelledby="cv-title">
       <div class="wrap">
-        <h2 id="cv-title">Professional<br>record</h2>
-        <p class="section-intro">CV details are pending confirmation.</p>
+        <h2 id="cv-title">Training &amp;<br>experience</h2>
         <div class="record">
           <article class="entry" data-reveal>
-            <h3>Academic qualifications</h3>
-            <p><strong>Pending.</strong> Degree, institution and graduation year.</p>
+            <h3>Education</h3>
+            <ul class="credentials">
+              <li><strong>MSc in Minimally Invasive Dentistry</strong><span>Queen Mary University of London · 2026</span></li>
+              <li><strong>Bachelor of Dental Surgery (BDS)</strong><span>University of Baghdad · 2020</span></li>
+            </ul>
           </article>
           <article class="entry" data-reveal>
             <h3>Clinical experience</h3>
-            <p><strong>Pending.</strong> Roles, practice settings and dates.</p>
+            <ul class="credentials">
+              <li><strong>Postgraduate clinical training · Barts Health NHS Trust</strong><span>London · December 2025–September 2026</span><p>Supervised clinical sessions, patient assessment, diagnosis and treatment planning in a multidisciplinary NHS setting.</p></li>
+              <li><strong>Dentist · Ministry of Health</strong><span>Baghdad · Since June 2021 · Part-time, on study leave</span><p>Consultations, examinations and treatment planning alongside restorative, endodontic and prosthetic care and extractions.</p></li>
+              <li><strong>Dentist · Bafrin Dental Clinic</strong><span>Baghdad · March 2021–September 2025 · Part-time</span><p>General dental care, including fillings, root canal treatment, extractions and prosthetic fittings.</p></li>
+            </ul>
           </article>
           <article class="entry" data-reveal>
-            <h3>Research</h3>
-            <p><strong>Pending.</strong> Projects, publications and presentations, where applicable.</p>
-          </article>
-          <article class="entry" data-reveal>
-            <h3>Professional development</h3>
-            <p><strong>Pending.</strong> Courses, certifications and training dates.</p>
+            <h3>Community &amp; affiliations</h3>
+            <ul class="credentials">
+              <li><strong>Whipps Cross Hospital</strong><span>Volunteered in a programme assessing the oral health needs of older patients.</span></li>
+              <li><strong>Professional memberships</strong><span>Iraqi Dental Association and United Iraqi Medical Association UK &amp; Ireland.</span></li>
+            </ul>
           </article>
         </div>
       </div>
     </section>
-
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap" data-reveal>
         <h2 id="contact-title">Contact</h2>
-        <p><strong>Pending.</strong> Professional contact details will appear here once confirmed.</p>
+        <p>For professional enquiries, <a href="mailto:Ali.almusawii97@gmail.com">email Dr. Ali Almusawi</a>.</p>
       </div>
     </section>
   </main>
-
   <footer class="footer">
-    <div class="wrap bar">
-      <span>Dr. Ali Almusawi</span>
-      <a href="#top">Back to top</a>
-    </div>
+    <div class="wrap bar"><span>Dr. Ali Almusawi</span><a href="#top">Back to top</a></div>
   </footer>
 </body>
 </html>

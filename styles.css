@@ -45,13 +45,6 @@ nav a { color: #dce9e4; }
   gap: 2.75rem;
   padding-block: clamp(3.25rem, 8vw, 8rem);
 }
-.eyebrow {
-  color: var(--sage);
-  font-size: 0.875rem;
-  font-weight: 650;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
 h1, h2 { line-height: 0.97; letter-spacing: -0.065em; font-weight: 700; }
 h1 { margin-block: 1rem 2rem; font-size: clamp(2.6rem, 11vw, 7rem); }
 h2 { font-size: clamp(2.5rem, 8vw, 5.6rem); }
@@ -67,48 +60,79 @@ h2 { font-size: clamp(2.5rem, 8vw, 5.6rem); }
   text-decoration: none;
 }
 .button:hover { background: #e0fff2; }
+/* Frame the supplied vertical photo inside its visible crop guides. */
 .portrait {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   min-width: 0;
-  border: 1px solid #4a6159;
-  border-radius: 1.5rem;
-  background: radial-gradient(ellipse at 63% 28%, #73978a, #35554d 46%, #192c28 85%);
+  width: min(100%, 29rem);
+  justify-self: center;
+  aspect-ratio: 800 / 950;
 }
-.portrait-placeholder, .portrait img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.portrait-placeholder::before, .portrait-placeholder span {
+.portrait img {
+  position: absolute;
+  display: block;
+  width: 147.375%;
+  max-width: none;
+  height: auto;
+  left: -22.25%;
+  top: -42.1%;
+}
+.portrait::after {
   position: absolute;
   content: "";
-  left: 50%;
-  transform: translateX(-50%);
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, var(--night), transparent 25%),
+    linear-gradient(180deg, var(--night), transparent 19%),
+    linear-gradient(90deg, var(--night), transparent 22%, transparent 84%, var(--night));
 }
-.portrait-placeholder::before {
-  top: 19%;
-  width: 33%;
-  height: 39%;
-  border-radius: 48% 48% 44% 44%;
-  background: linear-gradient(128deg, #314d45, #101c19 76%);
-  box-shadow: -1px -1px 1px #a1bcb37a;
+.hero-note { max-width: 29ch; margin: -0.75rem 0 1.75rem; color: #dce9e4; }
+.cases { background: #e5eee8; padding-block: clamp(4rem, 10vw, 8.5rem); }
+.case-grid {
+  display: grid;
+  align-items: start;
+  gap: 0.875rem;
+  margin-top: 2.25rem;
 }
-.portrait-placeholder span {
-  width: 78%;
-  height: 53%;
-  bottom: -7%;
-  border-radius: 47% 47% 0 0;
-  background: linear-gradient(145deg, #314842, #0c1715 68%);
-  box-shadow: -1px -1px 1px #a1bcb375;
-}
-figcaption {
-  position: absolute;
-  bottom: 1rem;
-  left: 1rem;
-  padding: 0.3rem 0.75rem;
+.case { background: var(--paper); border: 1px solid #a9bdb0; border-radius: 1rem; }
+.case summary {
+  display: grid;
+  position: relative;
+  gap: 0.35rem;
+  min-height: 7.5rem;
+  align-content: center;
+  padding: 1.15rem 3rem 1.15rem 1.15rem;
   border-radius: 1rem;
-  background: var(--night);
-  color: #e2ede8;
-  font-size: 0.875rem;
+  cursor: pointer;
+  list-style: none;
 }
+.case summary::-webkit-details-marker { display: none; }
+.case summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1.3rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+}
+.case[open] summary::after { transform: translateY(-25%) rotate(225deg); }
+.case summary:hover { background: #d8e8dd; }
+.case-number { color: #455650; font-size: 0.875rem; }
+.case-title { font-size: 1.25rem; font-weight: 680; line-height: 1.25; }
+.case-body { padding: 0 1.15rem 1.15rem; }
+.case-body p { margin-bottom: 1rem; }
+.case-body img { display: block; width: 100%; height: auto; border-radius: 0.5rem; }
+.case-body img + img { margin-top: 0.75rem; }
+.credentials { margin: 0; padding: 0; list-style: none; }
+.credentials li + li { margin-top: 1.25rem; }
+.credentials span { display: block; color: #455650; }
+.credentials p { margin-top: 0.35rem; }
 .cv, .contact { padding-block: clamp(4rem, 10vw, 8.5rem); }
 .section-intro, .contact p { margin-top: 1.25rem; max-width: 45ch; }
 .record { margin-top: 2.5rem; border-bottom: 1px solid #bac6bf; }
@@ -127,6 +151,7 @@ figcaption {
   .wrap { width: min(100% - 5rem, 72rem); }
   .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
   h1 { font-size: clamp(3.4rem, 8.4vw, 7rem); }
+  .case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .entry { grid-template-columns: 1fr 1.2fr; }
 }
 @media (prefers-reduced-motion: no-preference) {
