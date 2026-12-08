@@ -163,3 +163,65 @@ h2 { font-size: clamp(2.5rem, 8vw, 5.6rem); }
     to { opacity: 1; transform: translateY(0); }
   }
 }
+
+/* Photo-led case cards and a focused clinical image viewer. */
+.cases { background: #172421; color: #f7faf8; }
+.cases .section-intro { color: #dce9e4; }
+.cases :focus-visible, .image-viewer :focus-visible { outline-color: var(--sage); }
+.case { background: #20342e; border-color: #4e6b60; }
+.case summary { display: block; padding: 0; }
+.case summary:hover { background: #2b453d; }
+.case-cover {
+  display: block;
+  width: 100%;
+  height: 9rem;
+  object-fit: cover;
+  object-position: center 17%;
+  border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0;
+}
+.case-heading {
+  display: grid;
+  align-content: center;
+  gap: 0.35rem;
+  min-height: 6.5rem;
+  padding: 1rem 3rem 1rem 1.15rem;
+}
+.case summary::after { top: auto; bottom: 3rem; }
+.case-number { color: var(--sage); }
+.case-body { padding-top: 0.75rem; }
+.case-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+.case-image-button {
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.case-image-button img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.case-image-button:only-child { grid-column: 1 / -1; }
+.image-viewer {
+  width: min(56rem, calc(100% - 1.5rem));
+  max-height: calc(100% - 1.5rem);
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  border: 1px solid #618577;
+  border-radius: 1rem;
+  color: #f7faf8;
+  background: var(--night);
+}
+.image-viewer::backdrop { background: rgb(3 11 9 / 87%); }
+.image-viewer h2 { font-size: clamp(1.05rem, 3vw, 1.45rem); line-height: 1.2; letter-spacing: normal; }
+.image-viewer figure > img { display: block; max-width: 100%; max-height: 58dvh; margin: 0 auto; object-fit: contain; }
+.image-viewer figcaption { margin-top: 0.7rem; color: #dce9e4; }
+.viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.85rem; }
+.viewer-controls { margin: 0.85rem 0 0; }
+.viewer-controls[hidden] { display: none; }
+.viewer-bar button {
+  font: inherit;
+  color: inherit;
+  padding: 0.4rem 0.65rem;
+  min-height: 44px;
+  border-radius: 0.45rem;
+  border: 1px solid #618577;
+  background: #20342e;
+  cursor: pointer;
+}

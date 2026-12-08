@@ -39,31 +39,39 @@
     <section class="cases" id="cases" aria-labelledby="cases-title">
       <div class="wrap">
         <h2 id="cases-title">Selected cases</h2>
-        <p class="section-intro">Intraoral photographs and dental radiographs. Expand each case to see the clinical images.</p>
+        <p class="section-intro">Intraoral photographs and dental radiographs. Open a case to explore its images.</p>
         <div class="case-grid">
           <details class="case" data-reveal>
-            <summary><span class="case-number">Case 1</span><span class="case-title">Labial views of the bite</span></summary>
+            <summary>
+              <img class="case-cover" src="case-1.webp" loading="lazy" alt="">
+              <span class="case-heading"><span class="case-number">Case 1</span><span class="case-title">Labial views of the bite</span></span></summary>
             <div class="case-body">
               <p>Two labial views showing the upper and lower teeth.</p>
               <img src="case-1.webp" width="742" height="915" loading="lazy" alt="Two stacked labial views showing the upper and lower teeth.">
             </div>
           </details>
           <details class="case" data-reveal>
-            <summary><span class="case-number">Case 2</span><span class="case-title">Anterior teeth</span></summary>
+            <summary>
+              <img class="case-cover" src="anterior.webp" loading="lazy" alt="">
+              <span class="case-heading"><span class="case-number">Case 2</span><span class="case-title">Anterior teeth</span></span></summary>
             <div class="case-body">
               <p>Three labial views, including a view with the front teeth isolated using a dental dam.</p>
               <img src="anterior.webp" width="780" height="1205" loading="lazy" alt="Three stacked labial views of the anterior teeth. The middle image shows a blue dental dam.">
             </div>
           </details>
           <details class="case" data-reveal>
-            <summary><span class="case-number">Case 3</span><span class="case-title">Posterior teeth</span></summary>
+            <summary>
+              <img class="case-cover" src="posterior.webp" loading="lazy" alt="">
+              <span class="case-heading"><span class="case-number">Case 3</span><span class="case-title">Posterior teeth</span></span></summary>
             <div class="case-body">
               <p>Two views of the occlusal surfaces, one with isolation and a clamp in place.</p>
               <img src="posterior.webp" width="850" height="1018" loading="lazy" alt="Two stacked close-ups of the back teeth. The upper view shows a dental dam and clamp.">
             </div>
           </details>
           <details class="case" data-reveal>
-            <summary><span class="case-number">Case 4</span><span class="case-title">Clinical and radiographic views</span></summary>
+            <summary>
+              <img class="case-cover" src="clinical-views.webp" loading="lazy" alt="">
+              <span class="case-heading"><span class="case-number">Case 4</span><span class="case-title">Clinical and radiographic views</span></span></summary>
             <div class="case-body">
               <p>Intraoral photographs paired with two dental radiographs from the same case.</p>
               <img src="clinical-views.webp" width="780" height="862" loading="lazy" alt="Two close-ups of posterior occlusal surfaces. The first includes a yellow dental wedge.">
@@ -71,12 +79,16 @@
             </div>
           </details>
           <details class="case" data-reveal>
-            <summary><span class="case-number">Case 5</span><span class="case-title">Posterior tooth close-ups</span></summary>
+            <summary>
+              <img class="case-cover" src="case-5-view-1.webp" loading="lazy" alt="">
+              <span class="case-heading"><span class="case-number">Case 5</span><span class="case-title">Posterior tooth close-ups</span></span></summary>
             <div class="case-body">
               <p>Five occlusal views of the same area, including photos with a dental wedge and rubber dam isolation.</p>
-              <img src="case-7.webp" width="850" height="976" loading="lazy" alt="Two stacked views of the occlusal surfaces of the back teeth. A yellow wedge is visible in the lower photograph.">
-              <img src="case-7-page-8.webp" width="850" height="990" loading="lazy" alt="Two occlusal views of the posterior teeth, showing a dental wedge in the upper image and rubber dam isolation in the lower image.">
-              <img src="case-7-page-9.webp" width="780" height="356" loading="lazy" alt="Occlusal view of the posterior teeth showing the tooth at the centre of the case sequence.">
+              <img src="case-5-view-1.webp" width="850" height="488" loading="lazy" alt="Occlusal view of the posterior teeth at the start of the photo sequence.">
+              <img src="case-5-view-2.webp" width="850" height="488" loading="lazy" alt="Occlusal view of the posterior teeth with a dental wedge.">
+              <img src="case-5-view-3.webp" width="850" height="495" loading="lazy" alt="Another occlusal view of the posterior teeth with a dental wedge.">
+              <img src="case-5-view-4.webp" width="850" height="495" loading="lazy" alt="Posterior tooth isolated with a blue rubber dam and clamp.">
+              <img src="case-5-view-5.webp" width="780" height="356" loading="lazy" alt="Final occlusal view in the photo sequence.">
             </div>
           </details>
         </div>
@@ -119,6 +131,21 @@
       </div>
     </section>
   </main>
+  <dialog class="image-viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <h2 id="viewer-title"></h2>
+      <button type="button" data-close autofocus>Close</button>
+    </div>
+    <figure>
+      <img alt="" data-image>
+      <figcaption data-caption></figcaption>
+    </figure>
+    <div class="viewer-bar viewer-controls">
+      <button type="button" data-prev>Previous</button>
+      <span data-count aria-live="polite" aria-atomic="true"></span>
+      <button type="button" data-next>Next</button>
+    </div>
+  </dialog>
   <footer class="footer">
     <div class="wrap bar"><span>Dr. Ali Almusawi</span><a href="#top">Back to top</a></div>
   </footer>
