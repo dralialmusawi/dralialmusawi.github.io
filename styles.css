@@ -225,3 +225,68 @@ h2 { font-size: clamp(2.5rem, 8vw, 5.6rem); }
   background: #20342e;
   cursor: pointer;
 }
+
+/* Keep the photo in view while the corresponding captions scroll past. */
+.case--story.has-story[open] { grid-column: 1 / -1; }
+.case-story {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+  border-top: 1px solid #4e6b60;
+}
+.story-stage {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  min-width: 0;
+  padding-block: 0.65rem;
+  background: #20342e;
+}
+.story-stage img {
+  width: 100%;
+  height: clamp(6rem, 32svh, 17rem);
+  object-fit: contain;
+  background: var(--night);
+}
+.story-track {
+  height: 0.2rem;
+  margin-top: 0.5rem;
+  background: #4e6b60;
+}
+.story-track span {
+  display: block;
+  height: 100%;
+  transform: scaleX(0.2);
+  transform-origin: left;
+  background: var(--sage);
+}
+.story-steps { margin: 0; padding: 0; list-style: none; }
+.story-steps li {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 0.55rem;
+  min-height: clamp(9rem, 38svh, 21rem);
+  padding: 0.75rem 0.9rem;
+  border-left: 2px solid #4e6b60;
+}
+.story-steps li.is-current { border-color: var(--sage); }
+.story-steps p { margin: 0; }
+.story-number { color: var(--sage); font-size: 0.875rem; }
+.story-enlarge {
+  padding: 0.5rem 0.75rem;
+  min-height: 44px;
+  border: 1px solid #8bad9f;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.story-enlarge img { display: none; }
+@media (min-width: 48rem) {
+  .case-story { grid-template-columns: 1.75fr 1fr; gap: 1.5rem; }
+  .story-stage { top: 0.75rem; }
+  .story-stage img { height: min(55svh, 30rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-track span { transition: transform 200ms ease-out; }
+}

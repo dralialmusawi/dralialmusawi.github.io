@@ -70,3 +70,69 @@ if (viewer && typeof viewer.showModal === 'function') {
     });
   }
 }
+
+const storyCase = document.querySelector('.case--story');
+if (storyCase && window.CSS?.supports('position', 'sticky')) {
+  const body = storyCase.querySelector('.case-body');
+  const buttons = Array.from(body.querySelectorAll('.case-image-button'));
+  if (buttons.length > 1) {
+    const story = document.createElement('div');
+    story.className = 'case-story';
+    story.innerHTML = `
+      <div class="story-stage" aria-hidden="true">
+        <img alt="">
+        <div class="story-track"><span></span></div>
+      </div>
+      <ol class="story-steps" aria-label="Clinical photo sequence"></ol>
+    `;
+    const stageImage = story.querySelector('.story-stage img');
+    const progress = story.querySelector('.story-track span');
+    const list = story.querySelector('.story-steps');
+    const photos = buttons.map((button) => button.querySelector('img'));
+    const steps = buttons.map((button, index) => {
+      const step = document.createElement('li');
+      const number = document.createElement('span');
+      number.className = 'story-number';
+      number.textContent = `View ${index + 1} of ${buttons.length}`;
+      const caption = document.createElement('p');
+      caption.textContent = photos[index].alt;
+      button.append('Enlarge photo');
+      button.classList.add('story-enlarge');
+      step.append(number, caption, button);
+      list.append(step);
+      return step;
+    });
+
+    body.querySelector('.case-images').replaceWith(story);
+    storyCase.classList.add('has-story');
+
+    let active = -1;
+    let frame = 0;
+
+    function updateStory() {
+      frame = 0;
+      if (!storyCase.open) return;
+      const readingLine = window.innerHeight * 0.72;
+      let index = 0;
+      for (const [stepIndex, step] of steps.entries()) {
+        if (step.getBoundingClientRect().top > readingLine) break;
+        index = stepIndex;
+      }
+      if (index === active) return;
+      steps[active]?.classList.remove('is-current');
+      steps[index].classList.add('is-current');
+      stageImage.src = photos[index].src;
+      progress.style.transform = `scaleX(${(index + 1) / steps.length})`;
+      active = index;
+    }
+
+    function scheduleStory() {
+      if (storyCase.open && !frame) frame = requestAnimationFrame(updateStory);
+    }
+
+    storyCase.addEventListener('toggle', scheduleStory);
+    window.addEventListener('scroll', scheduleStory, { passive: true });
+    window.addEventListener('resize', scheduleStory);
+    scheduleStory();
+  }
+}
