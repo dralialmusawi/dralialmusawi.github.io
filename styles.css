@@ -339,3 +339,41 @@ h2 { font-size: clamp(2.5rem, 8vw, 5.6rem); }
 @media (min-width: 48rem) {
   .case-story { grid-template-columns: minmax(0, 3fr) minmax(13rem, 1fr); }
 }
+
+/* Let an open case break out of the centered portfolio grid. */
+.cases { container-type: inline-size; }
+.case[open] {
+  width: 100cqw;
+  margin-inline: calc((100% - 100cqw) / 2);
+  border-inline: 0;
+  border-radius: 0;
+}
+.case[open] .case-cover { border-radius: 0; }
+.case[open] .case-body { padding-inline: 0; }
+.case[open] .case-body > p,
+.case[open] .case-navigation { margin-inline: clamp(0.75rem, 4vw, 3rem); }
+.case[open] .case-image-button,
+.case[open] .case-image-button img { border-radius: 0; }
+.case-images:has(+ .case-navigation) img { height: 74svh; }
+.case-story { gap: 0; }
+.story-stage { padding-inline: 0.5rem; }
+.story-stage img { height: 49svh; }
+.story-steps { padding-inline: 0.75rem; }
+@media (min-width: 48rem) {
+  .case-story { grid-template-columns: minmax(0, 1fr) minmax(13rem, 21vw); }
+  .story-stage img { height: 76svh; }
+}
+
+/* The selected image spans the page before the separate viewer is opened. */
+.case[open] .case-cover { display: none; }
+.case[open] .case-heading { min-height: 4rem; }
+.case[open] summary::after { bottom: 1.85rem; }
+.case[open] .case-body { padding-top: 0; }
+.case-images:has(+ .case-navigation) img { height: 86svh; }
+.case-story { grid-template-columns: minmax(0, 1fr); }
+.story-stage { top: 0; padding: 0; }
+.story-stage img { display: block; height: 68svh; }
+.story-track { margin-top: 0; }
+.story-steps li { min-height: clamp(10rem, 36svh, 22rem); }
+.stage-enlarge { bottom: 0.85rem; }
+.case-images:has(+ .case-navigation) .case-image-button:not([hidden]) { display: block; }

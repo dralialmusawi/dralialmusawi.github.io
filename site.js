@@ -127,7 +127,7 @@ for (const storyCase of document.querySelectorAll('.case--story')) {
     function updateStory() {
       frame = 0;
       if (!storyCase.open) return;
-      const readingLine = window.innerHeight * 0.72;
+      const readingLine = window.innerHeight * 0.76;
       let index = 0;
       for (const [stepIndex, step] of steps.entries()) {
         if (step.getBoundingClientRect().top > readingLine) break;
@@ -194,4 +194,13 @@ for (const card of document.querySelectorAll('.case:not(.has-story)')) {
   previous.addEventListener('click', () => showPhoto(current - 1));
   next.addEventListener('click', () => showPhoto(current + 1));
   showPhoto(current);
+}
+
+// Move to the selected case as soon as it opens.
+for (const card of document.querySelectorAll('.case')) {
+  card.addEventListener('toggle', () => {
+    if (!card.open) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    card.scrollIntoView({ block: 'start', behavior: motion.matches ? 'instant' : 'smooth' });
+  });
 }
