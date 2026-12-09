@@ -93,15 +93,18 @@ for (const storyCase of document.querySelectorAll('.case--story')) {
     const progress = story.querySelector('.story-track span');
     const list = story.querySelector('.story-steps');
     const photos = buttons.map((button) => button.querySelector('img'));
-    const crossfade = storyCase.classList.contains('case--crossfade') && photos.length === 2;
+    const crossfade = storyCase.classList.contains('case--crossfade');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let secondLayer;
+    const layers = [stageImage];
     if (crossfade) {
-      secondLayer = document.createElement('img');
-      secondLayer.alt = '';
-      secondLayer.className = 'story-overlay';
-      secondLayer.style.opacity = '0';
-      stageImage.after(secondLayer);
+      for (let index = 1; index < photos.length; index += 1) {
+        const layer = document.createElement('img');
+        layer.alt = '';
+        layer.className = 'story-overlay';
+        layer.style.opacity = '0';
+        layers.at(-1).after(layer);
+        layers.push(layer);
+      }
     }
     const steps = buttons.map((button, index) => {
       const step = document.createElement('li');
@@ -134,17 +137,19 @@ for (const storyCase of document.querySelectorAll('.case--story')) {
         index = stepIndex;
       }
       if (crossfade) {
-        const firstTop = steps[0].getBoundingClientRect().top;
-        const secondTop = steps[1].getBoundingClientRect().top;
-        const distance = Math.max(1, secondTop - firstTop);
-        const blend = Math.max(0, Math.min(1, (readingLine - firstTop) / distance));
-        index = blend >= 0.5 ? 1 : 0;
-        if (active < 0) {
-          stageImage.src = photos[0].src;
-          secondLayer.src = photos[1].src;
-        }
-        secondLayer.style.opacity = String(motion.matches ? index : blend);
-        progress.style.transform = `scaleX(${(1 + blend) / 2})`;
+        const base = index;
+        const next = Math.min(base + 1, steps.length - 1);
+        const top = steps[base].getBoundingClientRect().top;
+        const distance = Math.max(1, steps[next].getBoundingClientRect().top - top);
+        const blend = next === base ? 0 : Math.max(0, Math.min(1, (readingLine - top) / distance));
+        index = blend >= 0.5 ? next : base;
+        layers.forEach((layer, layerIndex) => {
+          if (active < 0) layer.src = photos[layerIndex].src;
+          const visible = motion.matches ? index : base;
+          layer.style.opacity = String(layerIndex === visible ? 1 :
+            !motion.matches && layerIndex === next ? blend : 0);
+        });
+        progress.style.transform = `scaleX(${(base + 1 + blend) / steps.length})`;
       }
       if (index === active) return;
       steps[active]?.classList.remove('is-current');
