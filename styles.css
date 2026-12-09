@@ -377,3 +377,51 @@ h2 { font-size: clamp(2.5rem, 8vw, 5.6rem); }
 .story-steps li { min-height: clamp(17rem, 76svh, 48rem); }
 .stage-enlarge { bottom: 0.85rem; }
 .case-images:has(+ .case-navigation) .case-image-button:not([hidden]) { display: block; }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.hero-actions .button { min-width: 0; }
+.profile-section { padding-block: clamp(3.5rem, 8vw, 7rem); }
+.profile-section + .profile-section { padding-top: 0; }
+.profile-panels { display: grid; gap: 1rem; margin-top: 2rem; }
+.profile-panel {
+  --panel-bg: #e4eee8;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--panel-bg);
+}
+.profile-copy { padding: clamp(1.15rem, 4vw, 3rem); align-self: center; }
+.profile-copy h3 { font-size: clamp(1.45rem, 3vw, 2.25rem); line-height: 1.1; }
+.profile-copy p { max-width: 52ch; }
+.profile-meta { margin: 0.65rem 0; color: #384d44; }
+.profile-image { position: relative; }
+.profile-image img {
+  display: block;
+  width: 100%;
+  height: clamp(14rem, 76vw, 27rem);
+  object-fit: cover;
+}
+.profile-panel--queen-mary img { object-position: center 63%; }
+.profile-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--panel-bg), transparent 32%);
+  pointer-events: none;
+}
+.profile-community { margin-top: 2rem; max-width: 65ch; }
+.profile-community p { margin-top: 0.5rem; }
+.contact-links {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+.contact-links a { min-height: 44px; display: grid; align-items: center; }
+@media (min-width: 48rem) {
+  .profile-panel--photo { display: grid; grid-template-columns: 1.15fr 1fr; }
+  .profile-image img { height: 100%; position: absolute; inset: 0; }
+  .profile-image { min-height: 24rem; }
+  .profile-image::after { background: linear-gradient(to left, var(--panel-bg), transparent 36%); }
+}
