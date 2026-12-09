@@ -141,7 +141,9 @@ for (const storyCase of document.querySelectorAll('.case--story')) {
         const next = Math.min(base + 1, steps.length - 1);
         const top = steps[base].getBoundingClientRect().top;
         const distance = Math.max(1, steps[next].getBoundingClientRect().top - top);
-        const blend = next === base ? 0 : Math.max(0, Math.min(1, (readingLine - top) / distance));
+        const position = next === base ? 0 : (readingLine - top) / distance;
+        const fade = Math.max(0, Math.min(1, (position - 0.28) / 0.58));
+        const blend = fade * fade * (3 - 2 * fade);
         index = blend >= 0.5 ? next : base;
         layers.forEach((layer, layerIndex) => {
           if (active < 0) layer.src = photos[layerIndex].src;
@@ -149,7 +151,7 @@ for (const storyCase of document.querySelectorAll('.case--story')) {
           layer.style.opacity = String(layerIndex === visible ? 1 :
             !motion.matches && layerIndex === next ? blend : 0);
         });
-        progress.style.transform = `scaleX(${(base + 1 + blend) / steps.length})`;
+        progress.style.transform = `scaleX(${(base + 1 + position) / steps.length})`;
       }
       if (index === active) return;
       steps[active]?.classList.remove('is-current');

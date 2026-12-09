@@ -374,6 +374,6 @@ h2 { font-size: clamp(2.5rem, 8vw, 5.6rem); }
 .story-stage { top: 0; padding: 0; }
 .story-stage img { display: block; height: 68svh; }
 .story-track { margin-top: 0; }
-.story-steps li { min-height: clamp(10rem, 36svh, 22rem); }
+.story-steps li { min-height: clamp(17rem, 76svh, 48rem); }
 .stage-enlarge { bottom: 0.85rem; }
 .case-images:has(+ .case-navigation) .case-image-button:not([hidden]) { display: block; }
