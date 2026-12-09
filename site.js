@@ -71,8 +71,8 @@ if (viewer && typeof viewer.showModal === 'function') {
   }
 }
 
-const storyCase = document.querySelector('.case--story');
-if (storyCase && window.CSS?.supports('position', 'sticky')) {
+for (const storyCase of document.querySelectorAll('.case--story')) {
+  if (!window.CSS?.supports('position', 'sticky')) break;
   const body = storyCase.querySelector('.case-body');
   const buttons = Array.from(body.querySelectorAll('.case-image-button'));
   if (buttons.length > 1) {
@@ -89,6 +89,16 @@ if (storyCase && window.CSS?.supports('position', 'sticky')) {
     const progress = story.querySelector('.story-track span');
     const list = story.querySelector('.story-steps');
     const photos = buttons.map((button) => button.querySelector('img'));
+    const crossfade = storyCase.classList.contains('case--crossfade') && photos.length === 2;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let secondLayer;
+    if (crossfade) {
+      secondLayer = document.createElement('img');
+      secondLayer.alt = '';
+      secondLayer.className = 'story-overlay';
+      secondLayer.style.opacity = '0';
+      stageImage.after(secondLayer);
+    }
     const steps = buttons.map((button, index) => {
       const step = document.createElement('li');
       const number = document.createElement('span');
@@ -118,11 +128,26 @@ if (storyCase && window.CSS?.supports('position', 'sticky')) {
         if (step.getBoundingClientRect().top > readingLine) break;
         index = stepIndex;
       }
+      if (crossfade) {
+        const firstTop = steps[0].getBoundingClientRect().top;
+        const secondTop = steps[1].getBoundingClientRect().top;
+        const distance = Math.max(1, secondTop - firstTop);
+        const blend = Math.max(0, Math.min(1, (readingLine - firstTop) / distance));
+        index = blend >= 0.5 ? 1 : 0;
+        if (active < 0) {
+          stageImage.src = photos[0].src;
+          secondLayer.src = photos[1].src;
+        }
+        secondLayer.style.opacity = String(motion.matches ? index : blend);
+        progress.style.transform = `scaleX(${(1 + blend) / 2})`;
+      }
       if (index === active) return;
       steps[active]?.classList.remove('is-current');
       steps[index].classList.add('is-current');
-      stageImage.src = photos[index].src;
-      progress.style.transform = `scaleX(${(index + 1) / steps.length})`;
+      if (!crossfade) {
+        stageImage.src = photos[index].src;
+        progress.style.transform = `scaleX(${(index + 1) / steps.length})`;
+      }
       active = index;
     }
 
@@ -130,9 +155,38 @@ if (storyCase && window.CSS?.supports('position', 'sticky')) {
       if (storyCase.open && !frame) frame = requestAnimationFrame(updateStory);
     }
 
+    if (crossfade) motion.addEventListener('change', scheduleStory);
     storyCase.addEventListener('toggle', scheduleStory);
     window.addEventListener('scroll', scheduleStory, { passive: true });
     window.addEventListener('resize', scheduleStory);
     scheduleStory();
   }
+}
+
+// Keep one photo visible at a time in the regular case cards.
+for (const card of document.querySelectorAll('.case:not(.has-story)')) {
+  const gallery = card.querySelector('.case-images');
+  if (!gallery || gallery.children.length < 2) continue;
+
+  const photos = Array.from(gallery.children);
+  const navigation = document.createElement('div');
+  navigation.className = 'viewer-bar case-navigation';
+  navigation.innerHTML = `
+    <button type="button">Previous</button>
+    <span aria-live="polite" aria-atomic="true"></span>
+    <button type="button">Next</button>
+  `;
+  gallery.after(navigation);
+  const [previous, count, next] = navigation.children;
+  let current = 0;
+
+  function showPhoto(index) {
+    current = (index + photos.length) % photos.length;
+    photos.forEach((photo, position) => { photo.hidden = position !== current; });
+    count.textContent = `Image ${current + 1} of ${photos.length}`;
+  }
+
+  previous.addEventListener('click', () => showPhoto(current - 1));
+  next.addEventListener('click', () => showPhoto(current + 1));
+  showPhoto(current);
 }

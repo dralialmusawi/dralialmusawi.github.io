@@ -290,3 +290,17 @@ h2 { font-size: clamp(2.5rem, 8vw, 5.6rem); }
 @media (prefers-reduced-motion: no-preference) {
   .story-track span { transition: transform 200ms ease-out; }
 }
+
+.case-images:has(+ .case-navigation) { display: block; }
+.case-images:has(+ .case-navigation) .case-image-button { width: 100%; }
+.case-images:has(+ .case-navigation) img {
+  height: clamp(10rem, 29svh, 18rem);
+  object-fit: contain;
+  background: var(--night);
+}
+.case-navigation { margin: 0.65rem 0 0; flex-wrap: wrap; }
+
+.case--crossfade .story-stage { display: grid; }
+.case--crossfade .story-stage img { grid-area: 1 / 1; }
+.case--crossfade .story-overlay { pointer-events: none; }
+.case--crossfade .story-track span { transition: none; }
