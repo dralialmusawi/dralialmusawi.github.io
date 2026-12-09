@@ -304,3 +304,38 @@ h2 { font-size: clamp(2.5rem, 8vw, 5.6rem); }
 .case--crossfade .story-stage img { grid-area: 1 / 1; }
 .case--crossfade .story-overlay { pointer-events: none; }
 .case--crossfade .story-track span { transition: none; }
+
+.case[open] { grid-column: 1 / -1; }
+.case[open] .case-cover { height: clamp(7rem, 22vw, 12rem); }
+.case[open] .case-body { padding-inline: clamp(0.75rem, 3vw, 2rem); }
+.case-images:has(+ .case-navigation) img {
+  height: clamp(13rem, 58svh, 37rem);
+  aspect-ratio: auto;
+}
+.case-image-button { position: relative; }
+.enlarge-label, .stage-enlarge {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #8bad9f;
+  border-radius: 0.45rem;
+  background: #101716;
+  color: #f7faf8;
+  font: inherit;
+}
+.stage-enlarge { bottom: 1.55rem; cursor: zoom-in; }
+.story-enlarge .enlarge-label {
+  position: static;
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+@media (min-width: 48rem) {
+  .case-story { grid-template-columns: minmax(0, 3fr) minmax(13rem, 1fr); }
+}

@@ -58,14 +58,17 @@ if (viewer && typeof viewer.showModal === 'function') {
       button.className = 'case-image-button';
       button.setAttribute('aria-label', `Enlarge ${caseName}, image ${index + 1}`);
       button.addEventListener('click', () => {
-        opener = button;
+        opener = document.activeElement;
         gallery = photos;
         title.textContent = `${caseName} · ${caseTitle}`;
         controls.hidden = photos.length < 2;
         showImage(index);
         viewer.showModal();
       });
-      button.append(photo);
+      const label = document.createElement('span');
+      label.className = 'enlarge-label';
+      label.textContent = 'Enlarge photo';
+      button.append(photo, label);
       images.append(button);
     });
   }
@@ -79,9 +82,10 @@ for (const storyCase of document.querySelectorAll('.case--story')) {
     const story = document.createElement('div');
     story.className = 'case-story';
     story.innerHTML = `
-      <div class="story-stage" aria-hidden="true">
+      <div class="story-stage">
         <img alt="">
-        <div class="story-track"><span></span></div>
+        <button class="stage-enlarge" type="button">Enlarge photo</button>
+        <div class="story-track" aria-hidden="true"><span></span></div>
       </div>
       <ol class="story-steps" aria-label="Clinical photo sequence"></ol>
     `;
@@ -106,7 +110,6 @@ for (const storyCase of document.querySelectorAll('.case--story')) {
       number.textContent = `View ${index + 1} of ${buttons.length}`;
       const caption = document.createElement('p');
       caption.textContent = photos[index].alt;
-      button.append('Enlarge photo');
       button.classList.add('story-enlarge');
       step.append(number, caption, button);
       list.append(step);
@@ -118,6 +121,8 @@ for (const storyCase of document.querySelectorAll('.case--story')) {
 
     let active = -1;
     let frame = 0;
+    const stageButton = story.querySelector('.stage-enlarge');
+    stageButton.addEventListener('click', () => (buttons[active] ?? buttons[0]).click());
 
     function updateStory() {
       frame = 0;
